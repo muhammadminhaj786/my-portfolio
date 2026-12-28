@@ -91,16 +91,16 @@ export default function Select({
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
-        className={`${className} flex items-center justify-between gap-4 text-left ${open ? "border-accent bg-white/[0.05]" : ""} ${invalid ? "border-red-400/70" : ""}`}
+        className={`${className} flex items-center justify-between gap-4 text-left ${open ? "border-cobalt" : ""} ${invalid ? "border-[#B3261E]" : ""}`}
       >
-        <span className={value ? "text-fg" : "text-muted/60"}>{value || placeholder}</span>
+        <span className={value ? "text-ink" : "text-muted/70"}>{value || placeholder}</span>
         <svg
           width="12"
           height="12"
           viewBox="0 0 12 12"
           fill="none"
           aria-hidden
-          className={`shrink-0 text-muted transition-transform duration-300 ${open ? "rotate-180 text-accent" : ""}`}
+          className={`shrink-0 text-ink transition-transform duration-300 ${open ? "rotate-180 text-cobalt" : ""}`}
         >
           <path d="M2 4.5 6 8.5l4-4" stroke="currentColor" strokeWidth="1.5" />
         </svg>
@@ -111,7 +111,7 @@ export default function Select({
         id={listId}
         role="listbox"
         aria-labelledby={id}
-        className={`absolute inset-x-0 top-full z-20 mt-2 max-h-72 origin-top overflow-y-auto rounded-2xl border border-line bg-ink/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl transition duration-200 ${
+        className={`absolute inset-x-0 top-full z-20 mt-2 max-h-72 origin-top overflow-y-auto rounded border-2 border-ink bg-card p-1.5 shadow-[4px_4px_0_#14201A] transition duration-200 ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
         }`}
       >
@@ -124,12 +124,12 @@ export default function Select({
             onPointerEnter={() => setActive(i)}
             onPointerDown={(e) => e.preventDefault()}
             onClick={() => pick(i)}
-            className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${
-              i === active ? "bg-white/[0.07] text-fg" : "text-fg/80"
+            className={`flex cursor-pointer items-center justify-between gap-3 rounded px-4 py-3 text-sm transition-colors ${
+              i === active ? "bg-cobalt-soft text-ink" : "text-ink"
             }`}
           >
             {o}
-            {o === value && <span aria-hidden className="text-accent">✓</span>}
+            {o === value && <span aria-hidden className="text-cobalt">✓</span>}
           </li>
         ))}
       </ul>

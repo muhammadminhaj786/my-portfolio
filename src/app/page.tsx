@@ -1,15 +1,9 @@
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import SceneCanvas from "@/components/three/SceneCanvas";
-import ScrollChoreography from "@/components/ScrollChoreography";
 import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
-import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
-import Services from "@/components/sections/Services";
 import Contact from "@/components/sections/Contact";
 import { about, education, experience, featuredProjects, profile, projects, services, skills } from "@/data/portfolio";
 import { projectImages } from "@/lib/project-images";
@@ -106,27 +100,19 @@ export default function Home() {
     <SmoothScroll>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a
-        href="#about"
-        className="sr-only z-[95] rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        href="#main"
+        className="sr-only z-[95] rounded-full bg-marigold px-4 py-2 text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[95]"
       >
         Skip to content
       </a>
-      <SceneCanvas />
-      <div aria-hidden className="vignette pointer-events-none fixed inset-0 -z-[5]" />
-      <ScrollProgress />
       <Navbar />
-      <main className="relative">
+      <main id="main" className="relative">
         <Hero />
-        <About />
-        <Services />
-        <Experience />
-        <Skills />
         <Projects />
+        <About />
+        <Experience />
         <Contact />
       </main>
-      <Footer />
-      {/* Must come after the sections so its triggers account for the pinned projects spacer. */}
-      <ScrollChoreography />
     </SmoothScroll>
   );
 }

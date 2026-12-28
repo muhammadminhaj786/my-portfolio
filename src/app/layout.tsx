@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Schibsted_Grotesk } from "next/font/google";
 import { profile } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"], weight: ["400", "500", "600"] });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["500", "700"] });
 
 const title = `${profile.name} | MERN Stack & Next.js Developer in ${profile.location.split(",")[0]}`;
 const description = `${profile.name} is a freelance ${profile.role} in ${profile.location} with ${profile.experienceYears}+ years of experience. I build fast, SEO-friendly web apps, SaaS platforms and business websites for clients worldwide with React, Next.js, Node.js and MongoDB.`;
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
+  themeColor: "#e8ece4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -63,9 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${bricolage.variable} ${schibsted.variable} ${caveat.variable} antialiased`}
     >
-      <body className="grain">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

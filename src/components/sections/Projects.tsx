@@ -1,353 +1,254 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { featuredProjects, profile, projects } from "@/data/portfolio";
+import type { ReactNode } from "react";
+import { featuredProjects, profile, projects, type ProjectImage } from "@/data/portfolio";
 import { projectImages } from "@/lib/project-images";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { buttonClass } from "@/components/ui/button";
+import { CartArt, ChatArt, LatinumArt, RepoGrid } from "@/components/art/Covers";
 
-const prettyUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+type Theme = { panel: string; label: string; sub: string; link: string; border?: string };
 
-function BrowserFrame({ url, children, className = "" }: { url: string; children: React.ReactNode; className?: string }) {
+const themes: Theme[] = [
+  { panel: "bg-cobalt text-card", label: "text-marigold-light", sub: "text-card/85", link: "text-card" },
+  { panel: "bg-marigold text-ink", label: "text-[#1F35A3]", sub: "text-ink", link: "text-ink" },
+  { panel: "bg-ink text-paper", label: "text-marigold", sub: "text-soft", link: "text-marigold" },
+  { panel: "bg-card text-ink border-2 border-ink", label: "text-cobalt", sub: "text-muted", link: "text-ink" },
+];
+
+// One line for the two case studies that come from the project list.
+const taglines: Record<string, string> = {
+  "Eye Coin": "Rewards that keep eye care patients coming back.",
+  iSai: "From a blog post to a narrated video.",
+};
+
+const caseStudies = [
+  ...featuredProjects.map((p) => ({
+    title: p.title,
+    kicker: `${p.category}, ${p.year}`,
+    summary: p.summary,
+    brief: p.problem,
+    built: p.solution,
+    metrics: p.metrics,
+    stack: p.stack,
+    live: p.live,
+    code: p.code,
+    cover: p.images.cover,
+    coverAlt: p.images.coverAlt,
+    detail: p.images.detail as ProjectImage | undefined,
+    detailAlt: p.images.detailAlt,
+  })),
+  ...projects
+    .filter((p) => p.title in taglines && p.image)
+    .map((p) => ({
+      title: p.title,
+      kicker: `${p.category}, ${p.year}`,
+      summary: taglines[p.title],
+      brief: p.problem ?? "",
+      built: p.description,
+      metrics: [] as { value: string; label: string }[],
+      stack: p.stack,
+      live: p.live,
+      code: p.code,
+      cover: p.image as ProjectImage,
+      coverAlt: `${p.title} screenshot`,
+      detail: undefined,
+      detailAlt: "",
+    })),
+];
+
+const more = projects.filter((p) => !(p.title in taglines));
+
+function Frame({ src, alt, host }: { src: ProjectImage; alt: string; host: string }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-white/10 bg-[#121418] shadow-2xl shadow-black/50 ${className}`}>
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
-        <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
-        <span className="size-2.5 rounded-full bg-[#28c840]/80" />
-        <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-1 font-mono text-[10px] text-muted">{prettyUrl(url)}</span>
+    <div className="overflow-hidden rounded-[10px] border-2 border-ink bg-card shadow-[0_24px_36px_rgba(20,32,26,0.28)]">
+      <div className="flex items-center gap-1.5 bg-[#DDE3D9] px-3 py-2">
+        <span className="size-2.5 rounded-full bg-line" />
+        <span className="size-2.5 rounded-full bg-line" />
+        <span className="size-2.5 rounded-full bg-line" />
+        <span className="mx-auto truncate rounded-full bg-card px-4 py-0.5 text-[11px] text-muted">{host}</span>
       </div>
-      {children}
+      <Image src={projectImages[src]} alt={alt} sizes="(min-width: 1024px) 640px, 100vw" className="block h-auto w-full" />
     </div>
   );
 }
 
-function LinkButton({ href, primary, children }: { href: string; primary?: boolean; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={buttonClass(primary ? "primary" : "secondary")}
-    >
-      {children}
-    </a>
-  );
-}
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
 
-function FeaturedProject({ featured, index }: { featured: (typeof featuredProjects)[number]; index: number }) {
-  const flipped = index % 2 === 1;
-
+function CaseStudy({ c, i }: { c: (typeof caseStudies)[number]; i: number }) {
+  const t = themes[i % themes.length];
   return (
     <article
-      className={`featured mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-12 lg:gap-16 ${index === 0 ? "mt-16 md:mt-24" : "mt-32 md:mt-48"}`}
+      className={`case flex flex-wrap items-center gap-7 rounded-[10px] p-7 shadow-[0_-12px_40px_rgba(20,32,26,0.18)] md:gap-12 md:p-11 ${t.panel}`}
+      style={{ top: 96 + i * 20 }}
     >
-      <div className={`lg:col-span-7 ${flipped ? "lg:order-2" : ""}`}>
-        <div className="lg:sticky lg:top-28">
-          <a href={featured.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${featured.title} live`}>
-            <BrowserFrame url={featured.live} className="fk-frame">
-              <div className="relative aspect-[16/10]">
-                <Image src={projectImages[featured.images.cover]} alt={featured.images.coverAlt} fill sizes="(min-width:1024px) 58vw, 100vw" placeholder="blur" loading={index === 0 ? "eager" : "lazy"} className="object-cover object-top" />
-                <div className="fk-reveal absolute inset-0" style={{ clipPath: "inset(100% 0 0 0)" }}>
-                  <Image src={projectImages[featured.images.detail]} alt={featured.images.detailAlt} fill sizes="(min-width:1024px) 58vw, 100vw" placeholder="blur" loading={index === 0 ? "eager" : "lazy"} className="object-cover object-top" />
-                </div>
-              </div>
-            </BrowserFrame>
-          </a>
-          <div className="mt-4 flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
-            <span>
-              <span className="text-accent">Featured</span> · {featured.category}
-            </span>
-            <span>{featured.year}</span>
+      <div className="reveal min-w-0 flex-[1_1_360px]">
+        <div className={`flex gap-4 text-sm font-semibold ${t.sub}`}>
+          <span>
+            {String(i + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}
+          </span>
+          <span>{c.kicker}</span>
+        </div>
+        <h3 className="mt-4 mb-3 font-display text-[clamp(44px,5vw,68px)] leading-none font-extrabold tracking-[-0.04em]">{c.title}</h3>
+        <p className="mb-7 text-[22px] leading-[1.4] font-medium">{c.summary}</p>
+        <div className="grid gap-[18px] text-base leading-[1.6]">
+          {c.brief && (
+            <div>
+              <div className={`mb-0.5 text-sm font-semibold ${t.label}`}>The brief</div>
+              {c.brief}
+            </div>
+          )}
+          <div>
+            <div className={`mb-0.5 text-sm font-semibold ${t.label}`}>What I built</div>
+            {c.built}
           </div>
+        </div>
+        {c.metrics.length > 0 && (
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            {c.metrics.map((m) => (
+              <div key={m.label}>
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="font-display text-[32px] leading-none font-extrabold tracking-[-0.03em]">{m.value}</dd>
+                <dd className={`mt-1 text-sm ${t.sub}`}>{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p className={`mt-6 text-sm ${t.sub}`}>{c.stack.join(" · ")}</p>
+        <div className="mt-4 flex flex-wrap gap-6">
+          {c.live && (
+            <a href={c.live} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-[6px] ${t.link}`}>
+              Visit {host(c.live)} <span className="arr" aria-hidden>↗</span>
+            </a>
+          )}
+          {c.code && (
+            <a href={c.code} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-[6px] ${t.link}`}>
+              See the code <span className="arr" aria-hidden>↗</span>
+            </a>
+          )}
         </div>
       </div>
-
-      <div className={`fk-text space-y-12 lg:col-span-5 lg:py-[6vh] ${flipped ? "lg:order-1" : ""}`}>
-        <div className="fk-anim">
-          <h3 className="font-display text-5xl font-medium tracking-tight md:text-6xl">{featured.title}</h3>
-          <p className="mt-3 font-serif text-2xl text-accent italic">{featured.summary}</p>
-        </div>
-
-        <div className="fk-anim grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">The problem</p>
-            <p className="mt-2 leading-relaxed text-fg/85">{featured.problem}</p>
+      <div className="reveal shot relative min-w-0 flex-[1.3_1_460px]">
+        <Frame src={c.cover} alt={c.coverAlt} host={host(c.live)} />
+        {c.detail && (
+          <div className="absolute -bottom-6 -left-4 hidden w-[46%] -rotate-2 lg:block">
+            <Frame src={c.detail} alt={c.detailAlt} host={host(c.live)} />
           </div>
-          <div>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">What I built</p>
-            <p className="mt-2 leading-relaxed text-fg/85">{featured.solution}</p>
-          </div>
-        </div>
-
-        <dl className="fk-anim grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white/[0.02] backdrop-blur-md">
-          {featured.metrics.map((m) => (
-            <div key={m.label} className="p-4 md:p-5">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="font-display text-2xl font-medium md:text-3xl">{m.value}</dd>
-              <dd className="mt-1 text-xs text-muted">{m.label}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="fk-anim">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Engineering highlights</p>
-          <ul className="mt-4 space-y-4">
-            {featured.highlights.map((h) => (
-              <li key={h} className="flex gap-3 leading-relaxed text-fg/85">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="fk-anim space-y-6">
-          <ul className="flex flex-wrap gap-2">
-            {featured.stack.map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3">
-            <LinkButton href={featured.live} primary>
-              Live site
-            </LinkButton>
-            {featured.code && <LinkButton href={featured.code}>Source code</LinkButton>}
-          </div>
-        </div>
+        )}
       </div>
     </article>
   );
 }
 
-function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  const href = project.live || project.code || "";
-  const img = project.image ? projectImages[project.image] : null;
-  // Private apps with no public link render as a plain card, not a dead link.
-  const Media = href ? "a" : "div";
-
-  return (
-    <article className="project-card group relative flex w-full shrink-0 flex-col lg:w-[min(44vw,640px,calc((100svh-21rem)*1.6))]">
-      <Media
-        {...(href && {
-          href,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          "aria-label": `Open ${project.title}`,
-        })}
-        className="relative block aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-ink"
-      >
-        <div className={`project-media absolute inset-[-10%] bg-linear-to-br ${project.hue}`} />
-        <div className="absolute inset-x-[7%] top-[11%] bottom-[-4%] transition-transform duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.02]">
-          <BrowserFrame url={href || project.category} className="h-full">
-            {img ? (
-              <div className="relative h-full">
-                <Image src={img} alt={`${project.title}, ${project.category} website screenshot`} fill sizes="(min-width:1024px) 40vw, 90vw" placeholder="blur" className="object-cover object-top" />
-              </div>
-            ) : (
-              <div className="flex h-full flex-col justify-center px-[9%] pb-10">
-                <p className="font-mono text-[10px] tracking-[0.25em] text-accent uppercase">{project.category}</p>
-                <p className="mt-2 font-display text-[clamp(1.8rem,4vw,3.4rem)] leading-none font-medium tracking-tight">{project.title}</p>
-              </div>
-            )}
-          </BrowserFrame>
-        </div>
-        {project.client && (
-          <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 font-mono text-[11px] text-ink">Client work</span>
-        )}
-        <span className="absolute top-4 right-4 rounded-full bg-ink/80 px-3 py-1 font-mono text-[11px] backdrop-blur">
-          {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-        </span>
-      </Media>
-
-      <div className="mt-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h4 className="font-display text-2xl font-medium tracking-tight">{project.title}</h4>
-          <span className="font-mono text-xs text-muted">
-            {project.category} · {project.year}
+function Card({ p }: { p: (typeof more)[number] }) {
+  const href = p.live || p.code;
+  const art: Record<string, { bg: string; node: ReactNode }> = {
+    JobConnect: { bg: "bg-sage", node: <ChatArt /> },
+    "E-Commerce Store": { bg: "bg-marigold-soft", node: <CartArt /> },
+  };
+  const cover = p.image ? (
+    <div className="cov flex h-[180px] items-start justify-center overflow-hidden bg-cobalt-soft px-6 pt-6">
+      <Image src={projectImages[p.image]} alt="" sizes="400px" className="h-auto w-full rounded-t-md border-2 border-b-0 border-ink" />
+    </div>
+  ) : (
+    <div className={`cov flex h-[180px] items-center justify-center overflow-hidden ${art[p.title]?.bg ?? "bg-sage"}`}>{art[p.title]?.node}</div>
+  );
+  const body = (
+    <>
+      {cover}
+      <div className="flex flex-1 flex-col gap-2 p-6">
+        <div className="flex justify-between text-sm text-muted">
+          <span>
+            {p.year} · {p.category}
           </span>
+          {href && (
+            <span className="arr text-lg text-ink" aria-hidden>
+              ↗
+            </span>
+          )}
         </div>
-        {project.problem && (
-          <p className="mt-3 text-sm leading-relaxed text-fg/85">
-            <span className="mr-2 font-mono text-[10px] tracking-[0.2em] text-accent uppercase">Problem</span>
-            {project.problem}
-          </p>
-        )}
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          {project.problem && <span className="mr-2 font-mono text-[10px] tracking-[0.2em] text-fg uppercase">Solution</span>}
-          {project.description}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <ul className="flex flex-wrap gap-2">
-            {project.stack.map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <div className="flex gap-4 text-sm">
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-fg underline decoration-line underline-offset-4 hover:text-accent">
-                Live
-              </a>
-            )}
-            {project.code && (
-              <a href={project.code} target="_blank" rel="noopener noreferrer" className="text-fg underline decoration-line underline-offset-4 hover:text-accent">
-                Code
-              </a>
-            )}
-          </div>
-        </div>
+        <h4 className="mt-1 font-display text-[26px] font-bold tracking-[-0.02em]">{p.title}</h4>
+        <p className="text-[15px] leading-normal text-[#2C3A33]">{p.problem ?? p.description}</p>
+        <p className="mt-auto pt-3 text-[13px] text-muted">{p.stack.join(" · ")}</p>
       </div>
-    </article>
+    </>
+  );
+  const cls = "pc flex flex-col overflow-hidden rounded-[10px] border-2 border-ink bg-card";
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {body}
+    </a>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
 export default function Projects() {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      const featuredEls = gsap.utils.toArray<HTMLElement>(".featured");
-
-      featuredEls.forEach((el) => {
-        const q = gsap.utils.selector(el);
-        gsap.from(q(".fk-anim"), {
-          y: 50,
-          autoAlpha: 0,
-          stagger: 0.1,
-          duration: 1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: q(".fk-text")[0], start: "top 75%" },
-        });
-        gsap.from(q(".fk-frame"), {
-          clipPath: "inset(12% 8% 12% 8% round 24px)",
-          scale: 0.94,
-          duration: 1.4,
-          ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 80%" },
-        });
-      });
-
-      mm.add("(min-width: 1024px)", () => {
-        // Desktop: while the text column scrolls, the sticky screenshot wipes to the detail view.
-        featuredEls.forEach((el) => {
-          const q = gsap.utils.selector(el);
-          gsap.to(q(".fk-reveal"), {
-            clipPath: "inset(0% 0 0 0)",
-            ease: "none",
-            scrollTrigger: { trigger: q(".fk-text")[0], start: "top 25%", end: "center 30%", scrub: true },
-          });
-        });
-      });
-      mm.add("(max-width: 1023px)", () => {
-        featuredEls.forEach((el) => {
-          const q = gsap.utils.selector(el);
-          gsap.to(q(".fk-reveal"), {
-            clipPath: "inset(0% 0 0 0)",
-            ease: "none",
-            scrollTrigger: { trigger: q(".fk-frame")[0], start: "top 60%", end: "bottom 30%", scrub: true },
-          });
-        });
-      });
-
-      // Desktop: pin the gallery and scroll the cards horizontally.
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const el = track.current!;
-        const distance = () => el.scrollWidth - window.innerWidth;
-
-        const tween = gsap.to(el, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".projects-pin",
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            refreshPriority: 1,
-          },
-        });
-
-        gsap.utils.toArray<HTMLElement>(".project-media").forEach((media) => {
-          gsap.fromTo(
-            media,
-            { xPercent: -6 },
-            {
-              xPercent: 6,
-              ease: "none",
-              scrollTrigger: {
-                trigger: media.closest(".project-card"),
-                containerAnimation: tween,
-                start: "left right",
-                end: "right left",
-                scrub: true,
-              },
-            },
-          );
-        });
-
-        gsap.to(".projects-progress", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: { trigger: ".projects-pin", start: "top top", end: () => `+=${distance()}`, scrub: true },
-        });
-      });
-
-      mm.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
-        gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
-          gsap.from(card, { y: 60, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 85%" } });
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
+  const latinum = more.find((p) => p.title === "Latinum");
+  const rest = more.filter((p) => p !== latinum);
 
   return (
-    <section ref={root} id="projects" className="relative pt-28 pb-28 md:pt-40 lg:pb-0">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <SectionHeading title="Work" />
+    <section id="projects" className="mx-auto max-w-[1280px] px-6 pt-[120px] pb-10 md:px-10">
+      <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <span className="inline-block -rotate-2 font-hand text-[30px] text-cobalt">four builds, start to finish</span>
+          <h2 className="mt-1 font-display text-[clamp(48px,6.5vw,96px)] leading-[0.95] font-extrabold tracking-[-0.04em]">Case studies</h2>
+        </div>
+        <p className="m-0 max-w-[420px] text-lg leading-[1.6] text-muted">
+          What each project set out to do, what I built, and the tools I built it with. Keep scrolling and they stack up.
+        </p>
       </div>
 
-      {featuredProjects.map((f, i) => (
-        <FeaturedProject key={f.title} featured={f} index={i} />
-      ))}
+      <div className="flex flex-col gap-12">
+        {caseStudies.map((c, i) => (
+          <CaseStudy key={c.title} c={c} i={i} />
+        ))}
+      </div>
 
-      <div className="projects-pin relative mt-28 lg:mt-24 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:overflow-hidden">
-        <div className="mx-auto mb-10 flex w-full max-w-7xl items-end justify-between gap-6 px-6 md:px-10">
-          <h3 className="font-display text-3xl font-medium tracking-tight md:text-4xl">
-            Projects I&apos;ve <em className="font-serif font-normal text-accent italic">shipped</em>
-          </h3>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 text-sm text-muted underline decoration-line underline-offset-8 transition-colors hover:text-accent"
-          >
-            60+ repos on GitHub
-          </a>
+      <div className="reveal mt-32 mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div>
+          <span className="text-[15px] font-semibold text-cobalt">Smaller builds, same care</span>
+          <h3 className="mt-1 font-display text-[clamp(36px,4vw,56px)] leading-none font-extrabold tracking-[-0.035em]">More things I&apos;ve built</h3>
         </div>
-        <div
-          ref={track}
-          className="flex flex-col gap-16 px-6 md:px-10 lg:flex-row lg:gap-12 lg:pr-[12vw] lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]"
+        <p className="m-0 max-w-[380px] text-[17px] leading-[1.6] text-muted">
+          Client sites, clones built to learn, and one wallet that&apos;s still on the workbench.
+        </p>
+      </div>
+
+      <div className="reveal grid grid-cols-1 gap-5 md:grid-cols-3">
+        {latinum && (
+          <div className="pc flex flex-wrap overflow-hidden rounded-[10px] bg-ink text-paper md:col-span-2">
+            <div className="cov flex min-h-60 flex-[1_1_280px] items-end justify-center overflow-hidden bg-ink-2 pt-7">
+              <LatinumArt />
+            </div>
+            <div className="flex flex-[1_1_280px] flex-col gap-3 p-8">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-soft">
+                  {latinum.year} · {latinum.category}
+                </span>
+                <span className="rounded-full bg-marigold px-3 py-1 text-[13px] font-semibold text-ink">In progress</span>
+              </div>
+              <h4 className="mt-2 font-display text-[38px] font-extrabold tracking-[-0.03em]">{latinum.title}</h4>
+              <p className="text-[17px] leading-[1.55] text-soft">{latinum.description} No public link yet.</p>
+              <p className="mt-auto pt-4 text-sm text-soft">{latinum.stack.join(" · ")}</p>
+            </div>
+          </div>
+        )}
+        {rest.map((p) => (
+          <Card key={p.title} p={p} />
+        ))}
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pc flex flex-wrap items-center justify-between gap-7 rounded-[10px] bg-cobalt p-8 text-card md:col-span-2"
         >
-          {projects.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
-          ))}
-        </div>
-        <div className="absolute inset-x-10 bottom-8 hidden h-px bg-line lg:block">
-          <div className="projects-progress h-full origin-left scale-x-0 bg-accent" />
-        </div>
+          <div className="flex-[1_1_260px]">
+            <span className="text-[15px] font-semibold text-marigold-light">And the rest</span>
+            <div className="mt-1 font-display text-[clamp(32px,3.4vw,48px)] leading-[1.05] font-extrabold tracking-[-0.03em]">60+ repos on GitHub</div>
+            <span className="mt-5 inline-flex items-center gap-2.5 border-b-2 border-marigold pb-1 text-[17px] font-semibold">
+              Browse them all <span className="arr" aria-hidden>↗</span>
+            </span>
+          </div>
+          <RepoGrid />
+        </a>
       </div>
     </section>
   );
