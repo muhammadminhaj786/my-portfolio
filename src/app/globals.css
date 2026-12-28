@@ -111,8 +111,8 @@ body {
 .chip:nth-child(odd) { transform: rotate(-1.5deg); }
 .chip:nth-child(3n) { transform: rotate(1.5deg); }
 
-/* Stack only where a whole panel fits on screen. */
-@media (max-width: 1023px), (max-height: 880px) {
+/* On small screens the panels simply scroll. */
+@media (max-width: 1023px) {
   .case { position: relative; top: auto !important; }
 }
 

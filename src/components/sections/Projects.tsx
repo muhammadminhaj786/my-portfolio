@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { featuredProjects, profile, projects, type ProjectImage } from "@/data/portfolio";
 import { projectImages } from "@/lib/project-images";
 import { CartArt, ChatArt, LatinumArt, RepoGrid } from "@/components/art/Covers";
+import StackTops from "@/components/ui/StackTops";
 
 type Theme = { panel: string; label: string; sub: string; link: string; border?: string };
 
@@ -208,6 +209,7 @@ export default function Projects() {
         {caseStudies.map((c, i) => (
           <CaseStudy key={c.title} c={c} i={i} />
         ))}
+        <StackTops />
       </div>
 
       <div className="reveal mt-32 mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
