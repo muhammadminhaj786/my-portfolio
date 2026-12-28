@@ -44,6 +44,7 @@ export default function Motion() {
       });
     };
     on(window, "scroll", onScroll);
+    on(window, "resize", onScroll);
     onScroll();
 
     // Active link in the menu follows the section on screen.

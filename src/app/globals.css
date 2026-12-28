@@ -209,7 +209,7 @@ nav[aria-label="Main"] a[aria-current] { color: var(--cobalt); }
 .fly .plane { animation: fly 1.4s cubic-bezier(0.5, 0, 0.7, 0.4) forwards; }
 
 @media (max-width: 1023px) {
-  .case { position: relative; top: auto !important; }
+  .case { position: relative; top: auto !important; transform: none; filter: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
