@@ -74,64 +74,72 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
 
 function CaseStudy({ c, i }: { c: (typeof caseStudies)[number]; i: number }) {
   const t = themes[i % themes.length];
+  const linkCls = `inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-[6px] ${t.link}`;
   return (
     <article
-      className={`case flex flex-wrap items-center gap-7 rounded-[10px] p-7 shadow-[0_-12px_40px_rgba(20,32,26,0.18)] md:gap-12 md:p-11 ${t.panel}`}
+      className={`case rounded-[10px] p-7 shadow-[0_-12px_40px_rgba(20,32,26,0.18)] md:p-10 ${t.panel}`}
       style={{ top: 96 + i * 20 }}
     >
-      <div className="reveal min-w-0 flex-[1_1_360px]">
-        <div className={`flex gap-4 text-sm font-semibold ${t.sub}`}>
-          <span>
-            {String(i + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}
-          </span>
-          <span>{c.kicker}</span>
-        </div>
-        <h3 className="mt-4 mb-3 font-display text-[clamp(44px,5vw,68px)] leading-none font-extrabold tracking-[-0.04em]">{c.title}</h3>
-        <p className="mb-7 text-[22px] leading-[1.4] font-medium">{c.summary}</p>
-        <div className="grid gap-[18px] text-base leading-[1.6]">
-          {c.brief && (
-            <div>
-              <div className={`mb-0.5 text-sm font-semibold ${t.label}`}>The brief</div>
-              {c.brief}
-            </div>
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-12">
+        <div className="reveal min-w-0">
+          <div className={`flex gap-4 text-sm font-semibold ${t.sub}`}>
+            <span>
+              {String(i + 1).padStart(2, "0")} / {String(caseStudies.length).padStart(2, "0")}
+            </span>
+            <span>{c.kicker}</span>
+          </div>
+          <h3 className="mt-4 mb-3 font-display text-[clamp(44px,5vw,68px)] leading-none font-extrabold tracking-[-0.04em]">{c.title}</h3>
+          <p className="text-[22px] leading-[1.4] font-medium">{c.summary}</p>
+          {c.metrics.length > 0 && (
+            <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+              {c.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt className="sr-only">{m.label}</dt>
+                  <dd className="font-display text-[32px] leading-none font-extrabold tracking-[-0.03em]">{m.value}</dd>
+                  <dd className={`mt-1 text-sm ${t.sub}`} aria-hidden>
+                    {m.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           )}
-          <div>
-            <div className={`mb-0.5 text-sm font-semibold ${t.label}`}>What I built</div>
-            {c.built}
+          <div className="mt-5 flex flex-wrap gap-x-6">
+            {c.live && (
+              <a href={c.live} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                Visit {host(c.live)} <span className="arr" aria-hidden>↗</span>
+              </a>
+            )}
+            {c.code && (
+              <a href={c.code} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                See the code <span className="arr" aria-hidden>↗</span>
+              </a>
+            )}
           </div>
         </div>
-        {c.metrics.length > 0 && (
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            {c.metrics.map((m) => (
-              <div key={m.label}>
-                <dt className="sr-only">{m.label}</dt>
-                <dd className="font-display text-[32px] leading-none font-extrabold tracking-[-0.03em]">{m.value}</dd>
-                <dd className={`mt-1 text-sm ${t.sub}`}>{m.label}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <p className={`mt-6 text-sm ${t.sub}`}>{c.stack.join(" · ")}</p>
-        <div className="mt-4 flex flex-wrap gap-6">
-          {c.live && (
-            <a href={c.live} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-[6px] ${t.link}`}>
-              Visit {host(c.live)} <span className="arr" aria-hidden>↗</span>
-            </a>
-          )}
-          {c.code && (
-            <a href={c.code} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-[6px] ${t.link}`}>
-              See the code <span className="arr" aria-hidden>↗</span>
-            </a>
+        <div className="reveal shot relative min-w-0">
+          <Frame src={c.cover} alt={c.coverAlt} host={host(c.live)} />
+          {c.detail && (
+            <div className="absolute -bottom-5 -left-6 hidden w-[42%] -rotate-2 xl:block">
+              <Frame src={c.detail} alt={c.detailAlt} host={host(c.live)} />
+            </div>
           )}
         </div>
       </div>
-      <div className="reveal shot relative min-w-0 flex-[1.3_1_460px]">
-        <Frame src={c.cover} alt={c.coverAlt} host={host(c.live)} />
-        {c.detail && (
-          <div className="absolute -bottom-6 -left-4 hidden w-[46%] -rotate-2 lg:block">
-            <Frame src={c.detail} alt={c.detailAlt} host={host(c.live)} />
+      <div className="reveal mt-8 grid gap-6 border-t border-current/20 pt-6 text-[15px] leading-[1.6] md:grid-cols-[1fr_1.4fr_0.8fr]">
+        {c.brief && (
+          <div>
+            <div className={`mb-1 text-sm font-semibold ${t.label}`}>The brief</div>
+            {c.brief}
           </div>
         )}
+        <div>
+          <div className={`mb-1 text-sm font-semibold ${t.label}`}>What I built</div>
+          {c.built}
+        </div>
+        <div>
+          <div className={`mb-1 text-sm font-semibold ${t.label}`}>Built with</div>
+          <p className={t.sub}>{c.stack.join(" · ")}</p>
+        </div>
       </div>
     </article>
   );

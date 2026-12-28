@@ -17,11 +17,11 @@ export default function Hero() {
         <div className="flex flex-wrap items-center gap-12">
           <div className="min-w-0 flex-[1_1_560px]">
             <p className="in mb-3 font-hand text-[34px] text-cobalt">hey, I&apos;m {profile.name}</p>
-            <h1 className="font-display text-[clamp(52px,7.6vw,116px)] leading-[0.92] font-extrabold tracking-[-0.04em]">
+            <h1 className="font-display text-[clamp(48px,6.2vw,92px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
               <span className="ln">
                 <span className="lw">I build web apps</span>
               </span>
-              <span className="ln" style={{ paddingBottom: "0.3em", marginBottom: "-0.22em" }}>
+              <span className="ln">
                 <span className="lw" style={{ animationDelay: "0.12s" }}>
                   that{" "}
                   <span className="relative inline-block">
@@ -100,7 +100,7 @@ export default function Hero() {
             </div>
           ))}
           <div className="pt-6 pr-6">
-            <div className="font-display text-[40px] leading-[1.4] font-extrabold tracking-[-0.03em]">{education.degree.replace("Engineering", "Eng.")}</div>
+            <div className="font-display text-[30px] leading-[1.85] font-extrabold tracking-[-0.03em]">{education.degree.replace("Engineering", "Eng.")}</div>
             <div className="mt-1 text-base text-muted">{education.school}</div>
           </div>
         </div>
