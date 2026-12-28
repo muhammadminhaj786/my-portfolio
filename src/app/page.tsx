@@ -1,5 +1,6 @@
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
+import Motion from "@/components/motion/Motion";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
@@ -113,6 +114,7 @@ export default function Home() {
         <Experience />
         <Contact />
       </main>
+      <Motion />
     </SmoothScroll>
   );
 }

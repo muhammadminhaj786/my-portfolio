@@ -8,7 +8,7 @@ export default function HeroArt() {
       className="block h-auto w-full"
     >
       <rect x="56" y="34" width="320" height="214" rx="4" fill="#2A45C4" />
-      <circle cx="300" cy="104" r="34" fill="#F0A31B" />
+      <circle data-depth="-10" style={{ transformBox: "fill-box" }} cx="300" cy="104" r="34" fill="#F0A31B" />
       <path
         d="M56 248 V196 h26 v-30 h22 v40 h18 v-62 h14 v-14 h10 v14 h14 v52 h20 v-24 h30 l8 -12 l8 12 v30 h24 v-48 h28 v58 h18 v-20 h22 v24 h22 v-36 h24 v88 Z"
         fill="#14201A"

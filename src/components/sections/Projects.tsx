@@ -4,6 +4,7 @@ import { featuredProjects, profile, projects, type ProjectImage } from "@/data/p
 import { projectImages } from "@/lib/project-images";
 import { CartArt, ChatArt, LatinumArt, RepoGrid } from "@/components/art/Covers";
 import StackTops from "@/components/ui/StackTops";
+import SplitWords from "@/components/motion/SplitWords";
 
 type Theme = { panel: string; label: string; sub: string; link: string; border?: string };
 
@@ -118,9 +119,11 @@ function CaseStudy({ c, i }: { c: (typeof caseStudies)[number]; i: number }) {
           </div>
         </div>
         <div className="reveal shot relative min-w-0">
-          <Frame src={c.cover} alt={c.coverAlt} host={host(c.live)} />
+          <a href={c.live} target="_blank" rel="noopener noreferrer" data-tilt data-cursor="Visit" className="block rounded-[10px]">
+            <Frame src={c.cover} alt={c.coverAlt} host={host(c.live)} />
+          </a>
           {c.detail && (
-            <div className="absolute -bottom-5 -left-6 hidden w-[42%] -rotate-2 xl:block">
+            <div className="pointer-events-none absolute -bottom-5 -left-6 hidden w-[42%] -rotate-2 xl:block">
               <Frame src={c.detail} alt={c.detailAlt} host={host(c.live)} />
             </div>
           )}
@@ -181,11 +184,13 @@ function Card({ p }: { p: (typeof more)[number] }) {
   );
   const cls = "pc flex flex-col overflow-hidden rounded-[10px] border-2 border-ink bg-card";
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a href={href} target="_blank" rel="noopener noreferrer" data-tilt data-cursor={p.live ? "Visit" : "Code"} className={cls}>
       {body}
     </a>
   ) : (
-    <div className={cls}>{body}</div>
+    <div data-tilt className={cls}>
+      {body}
+    </div>
   );
 }
 
@@ -198,7 +203,9 @@ export default function Projects() {
       <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
         <div>
           <span className="inline-block -rotate-2 font-hand text-[30px] text-cobalt">four builds, start to finish</span>
-          <h2 className="mt-1 font-display text-[clamp(48px,6.5vw,96px)] leading-[0.95] font-extrabold tracking-[-0.04em]">Case studies</h2>
+          <h2 className="mt-1 font-display text-[clamp(48px,6.5vw,96px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+            <SplitWords text="Case studies" />
+          </h2>
         </div>
         <p className="m-0 max-w-[420px] text-lg leading-[1.6] text-muted">
           What each project set out to do, what I built, and the tools I built it with. Keep scrolling and they stack up.
@@ -215,7 +222,9 @@ export default function Projects() {
       <div className="reveal mt-32 mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div>
           <span className="text-[15px] font-semibold text-cobalt">Smaller builds, same care</span>
-          <h3 className="mt-1 font-display text-[clamp(36px,4vw,56px)] leading-none font-extrabold tracking-[-0.035em]">More things I&apos;ve built</h3>
+          <h3 className="mt-1 font-display text-[clamp(36px,4vw,56px)] leading-none font-extrabold tracking-[-0.035em]">
+            <SplitWords text="More things I've built" />
+          </h3>
         </div>
         <p className="m-0 max-w-[380px] text-[17px] leading-[1.6] text-muted">
           Client sites, clones built to learn, and one wallet that&apos;s still on the workbench.
@@ -224,7 +233,7 @@ export default function Projects() {
 
       <div className="reveal grid grid-cols-1 gap-5 md:grid-cols-3">
         {latinum && (
-          <div className="pc flex flex-wrap overflow-hidden rounded-[10px] bg-ink text-paper md:col-span-2">
+          <div data-tilt className="pc flex flex-wrap overflow-hidden rounded-[10px] bg-ink text-paper md:col-span-2">
             <div className="cov flex min-h-60 flex-[1_1_280px] items-end justify-center overflow-hidden bg-ink-2 pt-7">
               <LatinumArt />
             </div>
@@ -248,6 +257,8 @@ export default function Projects() {
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
+          data-tilt
+          data-cursor="GitHub"
           className="pc flex flex-wrap items-center justify-between gap-7 rounded-[10px] bg-cobalt p-8 text-card md:col-span-2"
         >
           <div className="flex-[1_1_260px]">

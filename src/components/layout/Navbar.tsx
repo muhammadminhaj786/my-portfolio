@@ -7,7 +7,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-soft bg-paper">
+    <header data-hide className="sticky top-0 z-50 border-b border-soft bg-paper">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-5 px-6 py-3.5 md:px-10">
         <a href="#top" className="font-display text-[28px] font-extrabold tracking-[-0.03em]">
           minhaj<span className="text-cobalt">.</span>

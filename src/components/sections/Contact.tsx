@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { contactTopics, navLinks, profile } from "@/data/portfolio";
 import Select from "@/components/ui/Select";
+import SplitWords from "@/components/motion/SplitWords";
 
 // Client-only year, so a cached server render never shows last year.
 const subscribe = () => () => {};
@@ -60,19 +61,21 @@ export default function Contact() {
     <section id="contact" className="mt-[120px] bg-ink text-paper">
       <div className="mx-auto flex max-w-[1280px] flex-wrap gap-14 px-6 pt-28 pb-16 md:px-10">
         <div className="reveal min-w-0 flex-[1.2_1_480px]">
-          <svg aria-hidden viewBox="0 0 360 120" className="mb-6 block h-auto w-[300px] max-w-full">
+          <svg aria-hidden viewBox="0 0 360 120" className={`mb-6 block h-auto w-[300px] max-w-full overflow-visible ${sent ? "fly" : ""}`}>
             <path className="scribble" d="M10 100 C80 110, 120 40, 190 70 S280 60, 300 40" fill="none" stroke="#F0A31B" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
-            <g className="bob">
+            <g className="bob plane">
               <path d="M290 44 L350 14 L326 76 L310 56 Z" fill="#F6F7F2" stroke="#E8ECE4" strokeWidth="2" strokeLinejoin="round" />
               <path d="M310 56 L350 14 L300 48 Z" fill="#8FA2F0" />
             </g>
           </svg>
-          <h2 className="font-display text-[clamp(48px,6.5vw,92px)] leading-[0.95] font-extrabold tracking-[-0.04em]">Got a project? Let&apos;s build it.</h2>
+          <h2 className="font-display text-[clamp(48px,6.5vw,92px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
+            <SplitWords text="Got a project? Let's build it." />
+          </h2>
           <p className="mt-7 mb-8 max-w-[520px] text-[19px] leading-[1.6] text-soft">
             Full stack apps, React Native, Web3, AI features, business sites, or a full time role. Tell me what you&apos;re
             making and I&apos;ll get back to you within a day.
           </p>
-          <a href={`mailto:${profile.email}`} className="font-display text-[clamp(22px,2.6vw,34px)] font-semibold break-all text-marigold underline underline-offset-8">
+          <a href={`mailto:${profile.email}`} data-magnetic className="font-display text-[clamp(22px,2.6vw,34px)] font-semibold break-all text-marigold underline underline-offset-8">
             {profile.email}
           </a>
           <div className="mt-4">

@@ -59,6 +59,7 @@ export default function Hero() {
             <div className="in d4 mt-9 flex flex-wrap items-center gap-6">
               <a
                 href="#projects"
+                data-magnetic
                 className="inline-flex min-h-[52px] items-center gap-2.5 rounded-md bg-ink px-7 text-[17px] font-semibold text-paper hover:bg-cobalt"
               >
                 See the case studies
@@ -73,11 +74,15 @@ export default function Hero() {
           </div>
 
           <div className="in d2 relative min-w-0 flex-[1_1_440px]">
-            <HeroArt />
+            <div data-depth="14">
+              <HeroArt />
+            </div>
             {building && (
-              <div className="drift absolute right-2 -bottom-2 flex flex-col rounded-lg bg-ink px-4 py-3 text-paper shadow-[4px_4px_0_#F0A31B]">
+              <div data-depth="-24" className="absolute right-2 -bottom-2">
+              <div className="drift flex flex-col rounded-lg bg-ink px-4 py-3 text-paper shadow-[4px_4px_0_#F0A31B]">
                 <span className="font-hand text-xl text-marigold">now building</span>
                 <span className="text-sm font-semibold">{building.text.replace(/, at .*$|\.$/, "")}</span>
+              </div>
               </div>
             )}
           </div>
@@ -106,7 +111,7 @@ export default function Hero() {
         </div>
       </section>
 
-      <div aria-hidden className="-mx-5 -rotate-[1.2deg] overflow-hidden bg-cobalt py-[22px] whitespace-nowrap text-card">
+      <div aria-hidden className="marq-wrap -mx-5 -rotate-[1.2deg] overflow-hidden bg-cobalt py-[22px] whitespace-nowrap text-card">
         <div className="marq inline-flex gap-10 pr-10 font-display text-[40px] font-semibold tracking-[-0.02em]">
           {[...stack, ...stack].map((s, i) => (
             <span key={i} className="inline-flex gap-10">

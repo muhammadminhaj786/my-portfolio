@@ -1,15 +1,18 @@
 import { experience, skills } from "@/data/portfolio";
+import SplitWords from "@/components/motion/SplitWords";
 
 export default function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-[1280px] px-6 pt-[120px] pb-10 md:px-10">
-      <h2 className="reveal mb-10 font-display text-[clamp(44px,5.5vw,76px)] leading-none font-extrabold tracking-[-0.035em]">Where I&apos;ve worked</h2>
+      <h2 className="reveal mb-10 font-display text-[clamp(44px,5.5vw,76px)] leading-none font-extrabold tracking-[-0.035em]">
+        <SplitWords text="Where I've worked" />
+      </h2>
       <div className="border-t-2 border-ink">
         {experience.map((e) => (
-          <div key={e.company} className="reveal flex flex-wrap gap-x-10 gap-y-3 border-b border-line py-8">
+          <div key={e.company} className="reveal xp flex flex-wrap gap-x-10 gap-y-3 border-b border-line py-8">
             <div className="flex-[0_0_220px] pt-2 text-base font-semibold text-cobalt">{e.period.replace(" to ", " – ")}</div>
             <div className="min-w-0 flex-[1_1_260px]">
-              <div className="font-display text-[28px] font-semibold">{e.company}</div>
+              <div className="xp-name font-display text-[28px] font-semibold">{e.company}</div>
               <div className="mt-1 text-base text-muted">{e.role}</div>
             </div>
             <ul className="m-0 min-w-0 flex-[2_1_380px] list-none space-y-2 p-0 text-[17px] leading-[1.6]">
