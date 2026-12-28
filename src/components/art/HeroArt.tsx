@@ -24,9 +24,9 @@ export default function HeroArt() {
       <rect x="52" y="30" width="328" height="222" rx="4" fill="none" stroke="#14201A" strokeWidth="4" />
       <path d="M216 30 V252 M52 141 H380" stroke="#14201A" strokeWidth="4" />
       <g transform="rotate(-6 92 70)">
-        <rect x="66" y="48" width="86" height="64" fill="#F6F7F2" stroke="#14201A" strokeWidth="2.5" />
-        <text x="76" y="78" fontFamily="var(--font-caveat), cursive" fontSize="22" fill="#14201A">ship it,</text>
-        <text x="76" y="100" fontFamily="var(--font-caveat), cursive" fontSize="22" fill="#14201A">then polish</text>
+        <rect x="64" y="46" width="100" height="66" fill="#F6F7F2" stroke="#14201A" strokeWidth="2.5" />
+        <text x="76" y="78" fontFamily="var(--font-caveat), cursive" fontSize="20" fill="#14201A">ship it,</text>
+        <text x="76" y="100" fontFamily="var(--font-caveat), cursive" fontSize="20" fill="#14201A">then polish</text>
       </g>
       <path d="M14 388 H508" stroke="#14201A" strokeWidth="4" strokeLinecap="round" />
       <rect x="176" y="256" width="186" height="124" rx="8" fill="#14201A" />
